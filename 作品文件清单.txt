@@ -1,0 +1,172 @@
+智能校园生活服务平台 —— 作品文件清单
+
+一、启动类
+
+1.  CompusApplication.java               Spring Boot 主入口，启动整个后端
+
+二、通用模块 common（全局工具与基础设施，7 个）
+
+2.  Result.java                          统一 API 响应包装 {code, message, data}
+3.  PageResult.java                      分页结果包装 {total, page, size, list}
+4.  JwtUtil.java                         JWT 工具：生成/解析/校验 token（HMACSHA256）
+5.  JwtAuthFilter.java                   JWT 认证过滤器：每请求验 token 并查库验用户状态
+6.  GlobalExceptionHandler.java          全局异常拦截，统一返回错误 JSON
+7.  FileUploadController.java            图片上传接口，UUID 命名防冲突，支持旧图覆盖
+
+
+三、配置模块 config（3 个）
+
+8.  SecurityConfig.java                  Spring Security 配置：放行规则、JWT 过滤器、BCrypt
+9.  WebConfig.java                       跨域 CORS + 静态资源映射 /images/、/uploads/
+10. MyBatisConfig.java                   MyBatisPlus 分页插件注册
+
+
+四、AI 算法模块 ai（4 个）
+  4.1 智能问答
+
+11. SemanticParser.java                  语义解析：正则清洗 + 分词 + 去重提取关键词，规则匹配意图
+12. LLMClient.java                       LLM 客户端：统一封装 DeepSeek / Qwen / 本地 llama.cpp
+  4.2 协同过滤推荐
+
+13. SimilarityCalculator.java            余弦相似度计算（用于菜品推荐的用户间比较）
+14. RecommendEngine.java                协同过滤引擎：评分矩阵、TopK 近邻、冷启动热度兜底
+
+
+五、模块1 用户管理 module1_user（11 个）
+
+15. entity/User.java                     用户实体，映射 user 表
+16. dao/UserDAO.java                     用户 DAO（MyBatisPlus BaseMapper）
+17. dto/LoginDTO.java                    登录请求体（账号 + 密码）
+18. dto/RegisterDTO.java                 注册请求体（账号 + 密码 + 昵称 + 手机号）
+19. dto/ChangePasswordDTO.java           修改密码请求体（旧密码 + 新密码）
+20. dto/UpdateUserDTO.java               更新资料请求体（昵称/头像/手机/邮箱）
+21. service/UserService.java             用户服务接口定义
+22. service/impl/UserServiceImpl.java    用户服务实现：登录（账号/手机/邮箱三合一）、注册、BCrypt 密码加密
+23. service/SmsService.java              短信验证码：6位随机码、5分钟有效、一次性校验（内存存储）
+24. controller/AuthController.java       认证接口：登录、注册、短信登录、忘记密码
+25. controller/UserController.java       用户接口：个人信息、修改资料、上传头像、改密码
+
+
+六、模块2 食堂智能点餐 module2_food（11 个）
+
+26. entity/MenuItem.java                 菜品实体（名称/分类/价格/图片/销量/状态）
+27. entity/FoodOrder.java                订单实体（用户/总价/状态/备注/支付时间）
+28. entity/OrderItem.java                订单明细实体（订单ID/菜品ID/数量/单价）
+29. entity/UserPreference.java           用户偏好实体（用户/菜品/评分/下单次数）
+30. dao/MenuDAO.java                     菜品 DAO
+31. dao/OrderDAO.java                    订单 DAO
+32. dao/OrderItemDAO.java                订单明细 DAO
+33. dao/UserPreferenceDAO.java           用户偏好 DAO
+34. service/FoodService.java             食堂服务接口
+35. service/impl/FoodServiceImpl.java    食堂服务实现：分页列表、下单减库存、支付、偏好更新
+36. controller/MenuController.java       食堂接口：菜品列表/点餐/支付/订单查询/分类/推荐
+
+
+七、模块3 快递代取 module3_express（7 个）
+
+37. entity/ExpressTask.java              快递任务实体（取件码/地点/酬劳/状态）
+38. entity/ExpressOrder.java             接单实体（代取员接单记录）
+39. dao/ExpressTaskDAO.java              任务 DAO
+40. dao/ExpressOrderDAO.java             接单 DAO
+41. service/ExpressService.java          快递服务接口
+42. service/impl/ExpressServiceImpl.java 快递服务实现：发布/接单/送达/评价
+43. controller/ExpressController.java    快递接口：任务列表/接单/送达确认/评价
+
+
+八、模块4 二手交易 module4_trade（9 个）
+
+44. entity/SecondHandItem.java           二手商品实体（标题/描述/分类/价格/图片/浏览量/状态）
+45. entity/TradeOrder.java               交易订单实体（买家/商品/金额/状态流转）
+46. entity/Favorite.java                 收藏实体（用户/商品类型/商品ID）
+47. dao/ItemDAO.java                     商品 DAO
+48. dao/TradeOrderDAO.java               订单 DAO
+49. dao/FavoriteDAO.java                 收藏 DAO
+50. service/TradeService.java            交易服务接口
+51. service/impl/TradeServiceImpl.java   交易服务实现：发布/列表/购买/发货/确认收货/收藏
+52. controller/TradeController.java      交易接口：商品CRUD/购买/发货/确认/收藏/分类
+
+
+九、模块5 失物招领 module5_lostfound（9 个）
+
+53. entity/LostItem.java                 寻物启事实体（标题/分类/描述/丢失地点/状态）
+54. entity/FoundItem.java                失物招领实体（标题/分类/描述/捡到地点/状态）
+55. entity/ClaimRequest.java             认领请求实体（请求者/拾物ID/状态）
+56. dao/LostItemDAO.java                 寻物 DAO
+57. dao/FoundItemDAO.java                招领 DAO
+58. dao/ClaimRequestDAO.java             认领请求 DAO
+59. service/LostFoundService.java        失物招领服务接口
+60. service/impl/LostFoundServiceImpl.java 失物招领实现：发布/列表/智能匹配/认领请求/审批
+61. controller/LostFoundController.java  失物招领接口：寻物CRUD/招领CRUD/匹配/认领流程
+
+
+十、模块6 课程评价 module6_course（9 个）
+
+62. entity/Course.java                   课程实体（名称/教师/学院/学分）
+63. entity/CourseReview.java             课程评价实体（内容/评分/点赞数/状态）
+64. entity/ReviewVote.java               点赞记录实体（防重复点赞）
+65. dao/CourseDAO.java                   课程 DAO
+66. dao/ReviewDAO.java                   评价 DAO
+67. dao/ReviewVoteDAO.java               点赞 DAO
+68. service/CourseService.java           课程评价服务接口
+69. service/Impl/CourseServiceImpl.java  课程评价实现：课程列表/发表评价/点赞与取消
+70. controller/CourseController.java     课程接口：课程列表/评价CRUD/点赞
+
+
+十一、模块7 图书借阅 module7_library（7 个）
+
+71. entity/Book.java                     图书实体（书名/作者/ISBN/分类/库存/封面）
+72. entity/BorrowRecord.java             借阅记录实体（用户/图书/借出/应还/实还日期/状态）
+73. dao/BookDAO.java                     图书 DAO
+74. dao/BorrowDAO.java                   借阅记录 DAO
+75. service/LibraryService.java          图书馆服务接口
+76. service/impl/LibraryServiceImpl.java 图书馆实现：图书CRUD/借书/还书/审批/罚款
+77. controller/LibraryController.java    图书馆接口：图书列表/借阅/归还/审批
+
+
+十二、模块8 社团活动管理 module8_club（13 个）
+
+78. entity/Club.java                     社团实体（名称/分类/描述/Logo/创建者/状态）
+79. entity/ClubMember.java               社团成员实体（用户/社团/角色/申请状态）
+80. entity/Activity.java                 社团活动实体（标题/地点/时间/签到码/状态）
+81. entity/ActivitySignup.java           活动报名实体（用户/活动/签到时间）
+82. entity/ClubPost.java                 社团动态实体（内容/发布者/时间）
+83. dao/ClubDAO.java                     社团 DAO
+84. dao/ClubMemberDAO.java               社团成员 DAO
+85. dao/ActivityDAO.java                 活动 DAO
+86. dao/SignupDAO.java                   报名 DAO
+87. dao/ClubPostDAO.java                 社团动态 DAO
+88. service/ClubService.java             社团服务接口
+89. service/impl/ClubServiceImpl.java    社团实现：社团/活动CRUD、报名/签到、加入/退出/审批、解散
+90. controller/ClubController.java       社团接口：社团列表/申请/解散、活动/报名/签到、成员管理
+
+
+十三、模块9 系统管理 module9_admin（5 个）
+
+91. entity/Announcement.java             公告实体（标题/内容/优先级/发布者）
+92. dao/AnnouncementDAO.java             公告 DAO
+93. service/AdminService.java            系统管理服务接口
+94. service/impl/AdminServiceImpl.java   系统管理实现：用户管理/内容审核/公告发布/统计
+95. controller/AdminController.java      系统管理接口：用户启用禁用/评价审核/公告CRUD
+
+
+十四、模块10 智能问答 module10_qa（9 个）
+
+96.  entity/QaQuestion.java              问题实体（内容/意图/关键词/状态）
+97.  entity/QaAnswer.java                回答实体（内容/来源kb或llm/置信度/评分）
+98.  entity/KnowledgeBase.java           知识库实体（标题/内容/分类/关键词/优先级）
+99.  dao/QuestionDAO.java                问题 DAO
+100. dao/AnswerDAO.java                  回答 DAO
+101. dao/KnowledgeBaseDAO.java           知识库 DAO
+102. service/QAService.java              问答服务接口
+103. service/impl/QAServiceImpl.java     问答实现：RAG 管道（KB检索→匹配→LLM兜底）、回答评价
+104. controller/QAController.java        问答接口：提问/历史/知识库CRUD/评价回答
+
+
+十五、配置文件
+
+105. application.yml                     后端配置：端口8081、MySQL连接、JWT密钥、LLM参数、上传路径
+
+
+十六、项目构建文件
+
+106. pom.xml                             Maven 依赖管理：Spring Boot 3.2.5、MyBatisPlus 3.5.6、JJWT 等

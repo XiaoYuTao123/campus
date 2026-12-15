@@ -1,0 +1,22 @@
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# IDE and local settings
+.idea/
+*.iml
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+_localhost-*-dump.sql
+
+# Temporary files and logs
+.report_qa/
+*.log
+*.tmp
+~$*.docx
+Thumbs.db
+.DS_Store

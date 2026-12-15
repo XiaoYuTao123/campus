@@ -1,0 +1,279 @@
+/* Campus Seasons Theme — 校园四季 */
+
+/* ---- Element Plus 全局变量覆写 ---- */
+:root {
+    /* 主色：苔藓绿 — 校园草坪 */
+    --el-color-primary: #4a8c6f;
+    --el-color-primary-light-3: #6aaa8d;
+    --el-color-primary-light-5: #8cc8ab;
+    --el-color-primary-light-7: #b8e2cc;
+    --el-color-primary-light-8: #d4f0e0;
+    --el-color-primary-light-9: #eaf8f0;
+    --el-color-primary-dark-2: #3a7058;
+
+    /* 功能色 */
+    --el-color-success: #6b9e6b;
+    --el-color-warning: #c49a4c;
+    --el-color-danger: #c97064;
+    --el-color-info: #8a8078;
+
+    /* 背景 */
+    --el-bg-color: #faf8f3;
+    --el-bg-color-overlay: #fffdf9;
+    --el-bg-color-page: #faf8f3;
+
+    /* 文字 */
+    --el-text-color-primary: #3a3430;
+    --el-text-color-regular: #5a5450;
+    --el-text-color-secondary: #8a8078;
+    --el-text-color-placeholder: #b5ada5;
+
+    /* 边框 */
+    --el-border-color: #e8e0d5;
+    --el-border-color-light: #f0e8dd;
+    --el-border-color-lighter: #f5f0e8;
+    --el-border-color-extra-light: #faf6ef;
+
+    /* 填充 */
+    --el-fill-color: #f5f0e8;
+    --el-fill-color-light: #faf6ef;
+    --el-fill-color-blank: #fffdf9;
+
+    /* 圆角 & 阴影 */
+    --el-border-radius-base: 10px;
+    --el-border-radius-small: 6px;
+    --el-border-radius-round: 999px;
+    --el-box-shadow: 0 2px 12px rgba(58, 52, 48, 0.06);
+    --el-box-shadow-light: 0 2px 8px rgba(58, 52, 48, 0.04);
+    --el-box-shadow-dark: 0 4px 20px rgba(58, 52, 48, 0.10);
+
+    /* 字体 */
+    --font-heading: "KaiTi", "STKaiti", "楷体", "Noto Serif SC", serif;
+    --font-body: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+
+    /* 自定义变量 */
+    --coral: #e08070;
+    --coral-light: #f2b8a8;
+    --coral-bg: #fdf4f0;
+    --gold: #c49a4c;
+    --gold-light: #e0c88a;
+    --wood-dark: #2c2420;
+    --wood-mid: #4a3f38;
+    --cream: #faf8f3;
+    --cream-card: #fffdf9;
+    --shadow-warm: 0 2px 16px rgba(44, 36, 32, 0.07);
+    --shadow-card: 0 1px 4px rgba(44, 36, 32, 0.04), 0 4px 16px rgba(44, 36, 32, 0.04);
+}
+
+/* ---- 全局基础样式 ---- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: var(--font-body);
+    color: var(--el-text-color-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    background: var(--el-bg-color-page);
+}
+
+/* 标题使用楷体/宋体 */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--el-text-color-primary);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #d0c8bc;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #b5ada5;
+}
+
+/* ---- Element Plus 组件微调 ---- */
+
+/* 按钮 */
+.el-button--primary {
+    --el-button-bg-color: var(--el-color-primary);
+    --el-button-border-color: var(--el-color-primary);
+    --el-button-hover-bg-color: var(--el-color-primary-light-3);
+    --el-button-hover-border-color: var(--el-color-primary-light-3);
+    --el-button-active-bg-color: var(--el-color-primary-dark-2);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* 卡片 */
+.el-card {
+    background: var(--cream-card);
+    border: 1px solid var(--el-border-color-light);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.el-card:hover {
+    box-shadow: var(--shadow-warm);
+}
+
+/* 对话框 */
+.el-dialog {
+    border-radius: 14px;
+    box-shadow: var(--el-box-shadow-dark);
+}
+.el-dialog__header {
+    border-bottom: 1px solid var(--el-border-color-lighter);
+    padding: 20px 24px 16px;
+}
+.el-dialog__title {
+    font-family: var(--font-heading);
+    font-size: 18px;
+}
+.el-dialog__body {
+    padding: 20px 24px;
+}
+
+/* 表格 */
+.el-table {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: var(--el-fill-color-light);
+    --el-table-row-hover-bg-color: var(--el-fill-color);
+    --el-table-border-color: var(--el-border-color-lighter);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.el-table th.el-table__cell {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    color: var(--el-text-color-regular);
+    background: var(--el-fill-color-light);
+    border-bottom: 2px solid var(--el-border-color);
+}
+
+/* 标签 */
+.el-tag {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* 输入框 */
+.el-input__wrapper {
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px var(--el-border-color) inset;
+    transition: box-shadow 0.2s ease;
+}
+.el-input__wrapper:hover {
+    box-shadow: 0 0 0 1px var(--el-border-color) inset;
+}
+.el-input.is-focus .el-input__wrapper {
+    box-shadow: 0 0 0 1px var(--el-color-primary) inset;
+}
+
+/* 分页 */
+.el-pagination {
+    --el-pagination-button-bg-color: var(--cream-card);
+}
+
+/* 菜单（sidebar 内） */
+.el-menu {
+    border-right: none !important;
+}
+
+/* 选中/悬停的行 */
+.el-table__body tr:hover > td {
+    background: var(--el-fill-color) !important;
+}
+
+/* Tabs */
+.el-tabs__item {
+    font-family: var(--font-heading);
+    font-size: 15px;
+}
+.el-tabs__active-bar {
+    background-color: var(--el-color-primary);
+}
+
+/* Message box */
+.el-message {
+    border-radius: 10px;
+    box-shadow: var(--shadow-warm);
+}
+
+/* ---- 工具类 ---- */
+.page-title {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    color: var(--wood-dark);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--el-border-color-light);
+}
+
+/* 卡片网格 */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* ---- 视图通用样式 ---- */
+
+/* 元信息文字（分类、浏览数等） */
+.meta-text {
+    color: var(--el-text-color-secondary);
+    font-size: 13px;
+}
+
+/* 价格文字 */
+.price-text {
+    color: var(--coral);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* 问答对话 */
+.qa-msg {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    background: var(--el-fill-color-light);
+    border-radius: 10px;
+    border-left: 3px solid var(--coral);
+}
+.qa-answer {
+    color: var(--el-color-primary);
+    line-height: 1.7;
+}
+.qa-meta {
+    color: var(--el-text-color-secondary);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* 图片上传组件 */
+.img-uploader .el-upload {
+    border: 1px dashed #d9d9d9; border-radius: 8px; cursor: pointer; overflow: hidden;
+}
+.img-uploader .el-upload:hover { border-color: var(--el-color-primary); }
+.upload-thumb {
+    max-width: 200px; max-height: 150px; object-fit: contain; display: block;
+}
+.upload-icon {
+    font-size: 28px; color: #8c939d; width: 100px; height: 100px;
+    display: flex; align-items: center; justify-content: center;
+}

@@ -1,6 +1,7 @@
 <template>
   <main class="user-lab-page">
     <header class="page-header">
+      <p>可在列表中编辑或删除已有用户。</p>
       <div>
         <h1>用户信息管理</h1>
         <p>通过 Vue 与 Axios 调用 Spring Boot 用户 CRUD 接口</p>
